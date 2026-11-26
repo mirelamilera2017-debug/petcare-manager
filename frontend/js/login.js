@@ -1,4 +1,4 @@
-const API = "https://petcare-manager.onrender.com";
+const API_LOGIN = "http://localhost:3000";
 
 // Login do usuário - [Mirela Santos]
 async function loginUsuario() {
@@ -11,7 +11,7 @@ async function loginUsuario() {
     }
 
     try {
-        const resposta = await fetch(`${API}/auth/login`, {
+        const resposta = await fetch(`${API_LOGIN}/auth/login`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -50,7 +50,7 @@ async function cadastrarUsuario() {
     }
 
     try {
-        const resposta = await fetch(`${API}/auth/cadastro`, {
+        const resposta = await fetch(`${API_LOGIN}/auth/cadastro`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

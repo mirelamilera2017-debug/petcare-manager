@@ -1,4 +1,4 @@
-const API = "https://petcare-manager.onrender.com";
+const API = "http://localhost:3000";
 
 function getToken() {
     return localStorage.getItem("token");

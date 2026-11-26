@@ -1,112 +1,257 @@
 const database = require("../database");
 
-// Listar produtos - [Mirela Santos]
-function listar(req, res) {
-    res.json(database.produtos);
+// ==========================================
+// CONTROLLER DE PRODUTOS - PETCARE MANAGER
+// [Mirela Santos]
+// ==========================================
+
+// VALIDAR ID
+function validarId(valor) {
+    const id = Number(valor);
+
+    return Number.isSafeInteger(id) && id > 0
+        ? id
+        : null;
 }
 
-// Buscar produto
-function buscar(req, res) {
-    const produto = database.produtos.find(p => p.id == req.params.id);
-
-    if (!produto) {
-        return res.status(404).json({
-            mensagem: "Produto não encontrado."
-        });
-    }
-
-    res.json(produto);
+// VALIDAR DADOS DO PRODUTO
+function validarProduto(nome, descricao, preco, estoque) {
+    return (
+        typeof nome === "string" &&
+        nome.trim().length > 0 &&
+        nome.trim().length <= 100 &&
+        typeof descricao === "string" &&
+        descricao.trim().length > 0 &&
+        typeof preco === "number" &&
+        Number.isFinite(preco) &&
+        preco > 0 &&
+        preco <= 99999999.99 &&
+        Number(preco.toFixed(2)) === preco &&
+        Number.isInteger(estoque) &&
+        estoque >= 0 &&
+        estoque <= 2147483647
+    );
 }
 
-// Criar produto
-function criar(req, res) {
-
-    const {
-        nome,
-        descricao,
-        preco,
-        estoque
-    } = req.body;
-
-    if (!nome || !descricao || !preco || estoque == null) {
-        return res.status(400).json({
-            mensagem: "Preencha todos os campos."
-        });
-    }
-
-    const produto = {
-
-        id: database.produtos.length + 1,
-
-        nome,
-
-        descricao,
-
-        preco,
-
-        estoque
-
+// FORMATAR PRODUTO
+function formatarProduto(produto) {
+    return {
+        ...produto,
+        preco: Number(produto.preco)
     };
-
-    database.produtos.push(produto);
-
-    res.status(201).json({
-        mensagem: "Produto cadastrado.",
-        produto
-    });
-
 }
 
-// Atualizar produto
-function atualizar(req, res) {
+// LISTAR PRODUTOS
+async function listar(req, res) {
+    try {
+        const [produtos] = await database.execute(
+            "SELECT * FROM produtos ORDER BY id"
+        );
 
-    const produto = database.produtos.find(
-        p => p.id == req.params.id
-    );
+        return res.status(200).json(
+            produtos.map(formatarProduto)
+        );
 
-    if (!produto) {
+    } catch (erro) {
+        console.error(erro);
 
-        return res.status(404).json({
-            mensagem: "Produto não encontrado."
+        return res.status(500).json({
+            mensagem: "Erro ao listar produtos."
         });
+    }
+}
 
+// BUSCAR PRODUTO PELO ID
+async function buscar(req, res) {
+    const id = validarId(req.params.id);
+
+    if (!id) {
+        return res.status(400).json({
+            mensagem: "ID inválido."
+        });
     }
 
-    produto.nome = req.body.nome;
-    produto.descricao = req.body.descricao;
-    produto.preco = req.body.preco;
-    produto.estoque = req.body.estoque;
+    try {
+        const [produtos] = await database.execute(
+            "SELECT * FROM produtos WHERE id = ?",
+            [id]
+        );
 
-    res.json({
-        mensagem: "Produto atualizado.",
-        produto
-    });
+        if (produtos.length === 0) {
+            return res.status(404).json({
+                mensagem: "Produto não encontrado."
+            });
+        }
 
+        return res.status(200).json(
+            formatarProduto(produtos[0])
+        );
+
+    } catch (erro) {
+        console.error(erro);
+
+        return res.status(500).json({
+            mensagem: "Erro ao buscar produto."
+        });
+    }
 }
 
-// Excluir produto
-function excluir(req, res) {
+// CADASTRAR PRODUTO
+async function criar(req, res) {
+    const { nome, descricao, preco, estoque } = req.body || {};
 
-    const indice = database.produtos.findIndex(
-        p => p.id == req.params.id
-    );
-
-    if (indice == -1) {
-
-        return res.status(404).json({
-            mensagem: "Produto não encontrado."
+    if (!validarProduto(nome, descricao, preco, estoque)) {
+        return res.status(400).json({
+            mensagem: "Informe nome, descrição, preço positivo e estoque inteiro não negativo."
         });
-
     }
 
-    database.produtos.splice(indice, 1);
+    try {
+        const [resultado] = await database.execute(
+            `INSERT INTO produtos
+            (nome, descricao, preco, estoque)
+            VALUES (?, ?, ?, ?)`,
+            [
+                nome.trim(),
+                descricao.trim(),
+                preco,
+                estoque
+            ]
+        );
 
-    res.json({
-        mensagem: "Produto removido."
-    });
+        return res.status(201).json({
+            mensagem: "Produto cadastrado com sucesso.",
+            produto: {
+                id: resultado.insertId,
+                nome: nome.trim(),
+                descricao: descricao.trim(),
+                preco,
+                estoque
+            }
+        });
 
+    } catch (erro) {
+        console.error(erro);
+
+        return res.status(500).json({
+            mensagem: "Erro ao cadastrar produto."
+        });
+    }
 }
 
+// ATUALIZAR PRODUTO
+async function atualizar(req, res) {
+    const id = validarId(req.params.id);
+
+    if (!id) {
+        return res.status(400).json({
+            mensagem: "ID inválido."
+        });
+    }
+
+    const { nome, descricao, preco, estoque } = req.body || {};
+
+    if (!validarProduto(nome, descricao, preco, estoque)) {
+        return res.status(400).json({
+            mensagem: "Informe todos os campos com valores válidos."
+        });
+    }
+
+    try {
+        const [resultado] = await database.execute(
+            `UPDATE produtos
+            SET nome = ?, descricao = ?,
+                preco = ?, estoque = ?
+            WHERE id = ?`,
+            [
+                nome.trim(),
+                descricao.trim(),
+                preco,
+                estoque,
+                id
+            ]
+        );
+
+        if (resultado.affectedRows === 0) {
+            return res.status(404).json({
+                mensagem: "Produto não encontrado."
+            });
+        }
+
+        return res.status(200).json({
+            mensagem: "Produto atualizado com sucesso.",
+            produto: {
+                id,
+                nome: nome.trim(),
+                descricao: descricao.trim(),
+                preco,
+                estoque
+            }
+        });
+
+    } catch (erro) {
+        console.error(erro);
+
+        return res.status(500).json({
+            mensagem: "Erro ao atualizar produto."
+        });
+    }
+}
+
+// EXCLUIR PRODUTO
+async function excluir(req, res) {
+    const id = validarId(req.params.id);
+
+    if (!id) {
+        return res.status(400).json({
+            mensagem: "ID inválido."
+        });
+    }
+
+    try {
+        const [produtos] = await database.execute(
+            "SELECT * FROM produtos WHERE id = ?",
+            [id]
+        );
+
+        if (produtos.length === 0) {
+            return res.status(404).json({
+                mensagem: "Produto não encontrado."
+            });
+        }
+
+        const [resultado] = await database.execute(
+            "DELETE FROM produtos WHERE id = ?",
+            [id]
+        );
+
+        if (resultado.affectedRows === 0) {
+            return res.status(404).json({
+                mensagem: "Produto não encontrado."
+            });
+        }
+
+        return res.status(200).json({
+            mensagem: "Produto removido com sucesso.",
+            produto: formatarProduto(produtos[0])
+        });
+
+    } catch (erro) {
+        console.error(erro);
+
+        if (erro.code === "ER_ROW_IS_REFERENCED_2") {
+            return res.status(409).json({
+                mensagem: "Produto possui registros vinculados."
+            });
+        }
+
+        return res.status(500).json({
+            mensagem: "Erro ao excluir produto."
+        });
+    }
+}
+
+// EXPORTAR FUNÇÕES
 module.exports = {
     listar,
     buscar,

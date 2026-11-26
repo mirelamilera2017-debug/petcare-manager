@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Financeiro | PetCare Manager</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/modern.css">
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+
+<body class="pagina-dashboard pagina-financeiro" onload="carregarFinanceiro()">
+
+    <!-- MENU LATERAL -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i data-lucide="paw-print"></i>
+            </div>
+
+            <div class="logo-text">
+                PetCare
+                <small>MANAGER</small>
+            </div>
+        </div>
+
+        <div class="menu-label">GERENCIAMENTO</div>
+
+        <nav>
+            <a href="dashboard.html">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a href="tutores.html">
+                <i data-lucide="users"></i>
+                Tutores
+            </a>
+
+            <a href="pets.html">
+                <i data-lucide="paw-print"></i>
+                Pets
+            </a>
+
+            <a href="produtos.html">
+                <i data-lucide="package"></i>
+                Produtos
+            </a>
+
+            <a href="servicos.html">
+                <i data-lucide="scissors"></i>
+                Serviços
+            </a>
+
+            <a href="agendamentos.html">
+                <i data-lucide="calendar-days"></i>
+                Agendamentos
+            </a>
+
+            <a href="vacinas.html">
+                <i data-lucide="syringe"></i>
+                Vacinação
+            </a>
+
+            <a class="active" href="financeiro.html">
+                <i data-lucide="wallet"></i>
+                Financeiro
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="perfil">
+                <div class="avatar">AD</div>
+
+                <div>
+                    <strong>Administrador</strong>
+                    <span>PetCare Manager</span>
+                </div>
+            </div>
+
+            <a href="#" onclick="logout(); return false;">
+                <i data-lucide="log-out"></i>
+                Sair do sistema
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main class="conteudo">
+
+        <header class="topo-dashboard">
+
+            <div>
+                <h1>Financeiro</h1>
+                <p>Gerencie as receitas, despesas e resultados do seu estabelecimento.</p>
+            </div>
+
+            <div class="badge-sistema">
+                PetCare Manager
+            </div>
+
+        </header>
+
+        <!-- BANNER -->
+
+        <section class="banner-dashboard">
+
+            <small>GESTÃO FINANCEIRA</small>
+
+            <h2>Gerenciamento financeiro</h2>
+
+            <p>
+                Acompanhe as movimentações financeiras, controle
+                os custos e analise os resultados do seu pet shop.
+            </p>
+
+        </section>
+
+        <!-- RESUMO FINANCEIRO - [Mirela Santos] -->
+
+        <h2 class="titulo-secao">
+            <i data-lucide="chart-no-axes-combined"></i>
+            Visão financeira
+        </h2>
+
+        <section class="form-grid resumo-financeiro">
+
+            <div class="boas-vindas">
+
+                <div class="icone-financeiro verde">
+                    <i data-lucide="trending-up"></i>
+                </div>
+
+                <h3>Total de receitas</h3>
+
+                <h1 id="totalReceitas" style="color: #16a34a;">
+                    R$ 0,00
+                </h1>
+
+                <p class="descricao-indicador">
+                    Total de entradas registradas
+                </p>
+
+            </div>
+
+            <div class="boas-vindas">
+
+                <div class="icone-financeiro vermelho">
+                    <i data-lucide="trending-down"></i>
+                </div>
+
+                <h3>Despesas gerais</h3>
+
+                <h1 id="totalDespesas" style="color: #dc2626;">
+                    R$ 0,00
+                </h1>
+
+                <p class="descricao-indicador">
+                    Despesas do estabelecimento
+                </p>
+
+            </div>
+
+            <div class="boas-vindas">
+
+                <div class="icone-financeiro laranja">
+                    <i data-lucide="package"></i>
+                </div>
+
+                <h3>Custos diretos</h3>
+
+                <h1 id="totalCustos" style="color: #ea580c;">
+                    R$ 0,00
+                </h1>
+
+                <p class="descricao-indicador">
+                    Custos associados às operações
+                </p>
+
+            </div>
+
+            <div class="boas-vindas">
+
+                <div class="icone-financeiro azul">
+                    <i data-lucide="wallet"></i>
+                </div>
+
+                <h3>Saldo de movimentações</h3>
+
+                <h1 id="saldoAtual" style="color: #2563eb;">
+                    R$ 0,00
+                </h1>
+
+                <p class="descricao-indicador">
+                    Receitas menos despesas gerais
+                </p>
+
+            </div>
+
+            <div class="boas-vindas">
+
+                <div class="icone-financeiro verde">
+                    <i data-lucide="chart-column"></i>
+                </div>
+
+                <h3>Resultado bruto</h3>
+
+                <h1 id="resultadoBruto" style="color: #16a34a;">
+                    R$ 0,00
+                </h1>
+
+                <p class="descricao-indicador">
+                    Receitas menos custos diretos
+                </p>
+
+            </div>
+
+            <div class="boas-vindas">
+
+                <div class="icone-financeiro roxo">
+                    <i data-lucide="banknote"></i>
+                </div>
+
+                <h3>Resultado estimado</h3>
+
+                <h1 id="resultadoEstimado">
+                    R$ 0,00
+                </h1>
+
+                <p class="descricao-indicador">
+                    Resultado após custos e despesas
+                </p>
+
+            </div>
+
+            <div class="boas-vindas">
+
+                <div class="icone-financeiro ciano">
+                    <i data-lucide="percent"></i>
+                </div>
+
+                <h3>Margem estimada</h3>
+
+                <h1 id="margemFinanceira">
+                    0,00%
+                </h1>
+
+                <p class="descricao-indicador">
+                    Resultado em relação às receitas
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- FORMULÁRIO - [Mirela Santos] -->
+
+        <h2 class="titulo-secao">
+            <i data-lucide="circle-plus"></i>
+            Registro de movimentação
+        </h2>
+
+        <section class="boas-vindas">
+
+            <input type="hidden" id="idMovimentacao">
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="descricao">Descrição</label>
+
+                    <input type="text"
+                           id="descricao"
+                           maxlength="150"
+                           placeholder="Ex.: Banho e Tosa">
+                </div>
+
+                <div>
+                    <label for="tipo">
+                        Tipo de movimentação
+                    </label>
+
+                    <select id="tipo"
+                            onchange="atualizarCamposFinanceiros()">
+
+                        <option value="">Selecione</option>
+
+                        <option value="operacao">
+                            Operação (receita + custo)
+                        </option>
+
+                        <option value="receita">Receita</option>
+                        <option value="despesa">Despesa</option>
+
+                    </select>
+                </div>
+
+                <div>
+                    <label for="categoria">Categoria</label>
+
+                    <select id="categoria">
+
+                        <option value="">Selecione</option>
+                        <option value="Serviços">Serviços</option>
+                        <option value="Produtos">Produtos</option>
+                        <option value="Vacinação">Vacinação</option>
+                        <option value="Fornecedores">Fornecedores</option>
+                        <option value="Funcionários">Funcionários</option>
+                        <option value="Manutenção">Manutenção</option>
+                        <option value="Aluguel">Aluguel</option>
+                        <option value="Energia">Energia</option>
+                        <option value="Água">Água</option>
+                        <option value="Internet">Internet</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Impostos">Impostos</option>
+                        <option value="Outros">Outros</option>
+
+                    </select>
+                </div>
+
+                <div>
+                    <label for="valor" id="labelValor">
+                        Valor (R$)
+                    </label>
+
+                    <input type="number"
+                           id="valor"
+                           min="0.01"
+                           max="99999999.99"
+                           step="0.01"
+                           placeholder="0,00"
+                           oninput="calcularResultadoOperacao()">
+                </div>
+
+                <div id="campoCusto" style="display: none;">
+
+                    <label for="custo">
+                        Custo direto (R$)
+                    </label>
+
+                    <input type="number"
+                           id="custo"
+                           min="0"
+                           max="99999999.99"
+                           step="0.01"
+                           value="0"
+                           placeholder="0,00"
+                           oninput="calcularResultadoOperacao()">
+
+                </div>
+
+                <div id="campoResultado" style="display: none;">
+
+                    <label for="resultadoOperacao">
+                        Resultado da operação
+                    </label>
+
+                    <input type="text"
+                           id="resultadoOperacao"
+                           value="R$ 0,00"
+                           readonly>
+
+                </div>
+
+                <div>
+                    <label for="dataMovimentacao">
+                        Data da movimentação
+                    </label>
+
+                    <input type="date" id="dataMovimentacao">
+                </div>
+
+            </div>
+
+            <!-- ORIENTAÇÃO SOBRE O TIPO -->
+
+            <div id="orientacaoFinanceira"
+                 style="display: none;"
+                 aria-live="polite">
+            </div>
+
+            <button type="button"
+                    class="btn-salvar"
+                    onclick="salvarMovimentacao()">
+                Salvar Movimentação
+            </button>
+
+            <button type="button"
+                    class="btn-editar"
+                    onclick="limparFormulario()">
+                Limpar
+            </button>
+
+        </section>
+
+        <!-- HISTÓRICO FINANCEIRO - [Mirela Santos] -->
+
+        <h2 class="titulo-secao">
+            <i data-lucide="clipboard-list"></i>
+            Histórico de movimentações
+        </h2>
+
+        <section class="boas-vindas">
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="pesquisa">Pesquisar</label>
+
+                    <input type="text"
+                           id="pesquisa"
+                           placeholder="Pesquisar descrição ou categoria..."
+                           oninput="filtrarMovimentacoes()">
+                </div>
+
+                <div>
+                    <label for="filtroTipo">Filtrar por tipo</label>
+
+                    <select id="filtroTipo"
+                            onchange="filtrarMovimentacoes()">
+
+                        <option value="">
+                            Todas as movimentações
+                        </option>
+
+                        <option value="operacao">Operações</option>
+                        <option value="receita">Receitas</option>
+                        <option value="despesa">Despesas</option>
+
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="tabela-financeira"
+                 style="overflow-x: auto;">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Descrição</th>
+                            <th>Tipo</th>
+                            <th>Categoria</th>
+                            <th>Valor</th>
+                            <th>Custo direto</th>
+                            <th>Resultado</th>
+                            <th>Data</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaFinanceiro"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- RODAPÉ -->
+
+        <footer class="rodape-dashboard">
+            PetCare Manager © 2026 |
+            Sistema integrado de gestão para Pet Shops.
+        </footer>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/api.js"></script>
+    <script src="js/financeiro.js"></script>
+
+    <script>
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+
+</body>
+
+</html>

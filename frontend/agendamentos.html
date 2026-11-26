@@ -1,97 +1,250 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Agendamentos | PetCare Manager</title>
+
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/modern.css">
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 </head>
-<body onload="carregarAgendamentos()">
 
-<div class="sidebar">
-    <div class="logo">🐾 PetCare</div>
+<body class="pagina-dashboard pagina-agendamentos" onload="carregarAgendamentos()">
 
-    <a href="dashboard.html">🏠 Dashboard</a>
-    <a href="tutores.html">👤 Tutores</a>
-    <a href="pets.html">🐶 Pets</a>
-    <a href="produtos.html">🦴 Produtos</a>
-    <a href="servicos.html">✂ Serviços</a>
-    <a class="active" href="agendamentos.html">📅 Agendamentos</a>
-    <a onclick="logout()">🚪 Sair</a>
-</div>
+    <!-- MENU LATERAL -->
 
-<main class="conteudo">
-    <div class="topo-dashboard">
-        <div>
-            <h1>Agendamentos</h1>
-            <p>Controle de atendimentos do PetShop</p>
-        </div>
-        <div class="badge-sistema">PetCare Manager</div>
-    </div>
+    <aside class="sidebar">
 
-    <section class="boas-vindas">
-        <input type="hidden" id="idAgendamento">
-
-        <div class="form-grid">
-            <div>
-                <label>Tutor</label>
-                <select id="tutorId"></select>
+        <div class="logo">
+            <div class="logo-icon">
+                <i data-lucide="paw-print"></i>
             </div>
 
-            <div>
-                <label>Pet</label>
-                <select id="petId"></select>
-            </div>
-
-            <div>
-                <label>Serviço</label>
-                <select id="servicoId"></select>
-            </div>
-
-            <div>
-                <label>Data</label>
-                <input type="date" id="data">
-            </div>
-
-            <div>
-                <label>Hora</label>
-                <input type="time" id="hora">
-            </div>
-
-            <div>
-                <label>Status</label>
-                <select id="status">
-                    <option value="Agendado">Agendado</option>
-                    <option value="Finalizado">Finalizado</option>
-                    <option value="Cancelado">Cancelado</option>
-                </select>
+            <div class="logo-text">
+                PetCare
+                <small>MANAGER</small>
             </div>
         </div>
 
-        <button class="btn-salvar" onclick="salvarAgendamento()">Salvar Agendamento</button>
-    </section>
+        <div class="menu-label">GERENCIAMENTO</div>
 
-    <section class="boas-vindas">
-        <input type="text" id="pesquisa" placeholder="Pesquisar agendamento..." oninput="filtrarAgendamentos()">
+        <nav>
+            <a href="dashboard.html">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Tutor</th>
-                    <th>Pet</th>
-                    <th>Serviço</th>
-                    <th>Data</th>
-                    <th>Hora</th>
-                    <th>Status</th>
-                    <th>Valor</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
-            <tbody id="listaAgendamentos"></tbody>
-        </table>
-    </section>
-</main>
+            <a href="tutores.html">
+                <i data-lucide="users"></i>
+                Tutores
+            </a>
 
-<script src="js/api.js"></script>
-<script src="js/agendamentos.js"></script>
+            <a href="pets.html">
+                <i data-lucide="paw-print"></i>
+                Pets
+            </a>
+
+            <a href="produtos.html">
+                <i data-lucide="package"></i>
+                Produtos
+            </a>
+
+            <a href="servicos.html">
+                <i data-lucide="scissors"></i>
+                Serviços
+            </a>
+
+            <a class="active" href="agendamentos.html">
+                <i data-lucide="calendar-days"></i>
+                Agendamentos
+            </a>
+
+            <a href="vacinas.html">
+                <i data-lucide="syringe"></i>
+                Vacinação
+            </a>
+
+            <a href="financeiro.html">
+                <i data-lucide="wallet"></i>
+                Financeiro
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="perfil">
+                <div class="avatar">AD</div>
+
+                <div>
+                    <strong>Administrador</strong>
+                    <span>PetCare Manager</span>
+                </div>
+            </div>
+
+            <a href="#" onclick="logout(); return false;">
+                <i data-lucide="log-out"></i>
+                Sair do sistema
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main class="conteudo">
+
+        <header class="topo-dashboard">
+
+            <div>
+                <h1>Agendamentos</h1>
+                <p>Gerencie os atendimentos do seu estabelecimento.</p>
+            </div>
+
+            <div class="badge-sistema">
+                PetCare Manager
+            </div>
+
+        </header>
+
+        <!-- BANNER -->
+
+        <section class="banner-dashboard">
+
+            <small>GESTÃO DE ATENDIMENTOS</small>
+
+            <h2>Gerenciamento de agendamentos</h2>
+
+            <p>
+                Organize os atendimentos, acompanhe os horários
+                e gerencie os serviços agendados para cada pet.
+            </p>
+
+        </section>
+
+        <!-- CADASTRO -->
+
+        <h2 class="titulo-secao">
+            <i data-lucide="calendar-plus"></i>
+            Cadastro de agendamento
+        </h2>
+
+        <section class="boas-vindas">
+
+            <input type="hidden" id="idAgendamento">
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="tutorId">Tutor responsável</label>
+                    <select id="tutorId"></select>
+                </div>
+
+                <div>
+                    <label for="petId">Pet</label>
+                    <select id="petId"></select>
+                </div>
+
+                <div>
+                    <label for="servicoId">Serviço</label>
+                    <select id="servicoId"></select>
+                </div>
+
+                <div>
+                    <label for="data">Data do atendimento</label>
+                    <input type="date" id="data">
+                </div>
+
+                <div>
+                    <label for="hora">Horário</label>
+                    <input type="time" id="hora">
+                </div>
+
+                <div>
+                    <label for="status">Status do atendimento</label>
+
+                    <select id="status">
+                        <option value="Agendado">Agendado</option>
+                        <option value="Finalizado">Finalizado</option>
+                        <option value="Cancelado">Cancelado</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="btn-salvar"
+                    onclick="salvarAgendamento()">
+                Salvar Agendamento
+            </button>
+
+        </section>
+
+        <!-- LISTAGEM -->
+
+        <h2 class="titulo-secao">
+            <i data-lucide="clipboard-list"></i>
+            Agendamentos registrados
+        </h2>
+
+        <section class="boas-vindas">
+
+            <input class="campo-pesquisa"
+                   type="text"
+                   id="pesquisa"
+                   placeholder="Pesquisar agendamento..."
+                   aria-label="Pesquisar agendamento"
+                   oninput="filtrarAgendamentos()">
+
+            <div style="overflow-x: auto;">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Tutor</th>
+                            <th>Pet</th>
+                            <th>Serviço</th>
+                            <th>Data</th>
+                            <th>Hora</th>
+                            <th>Status</th>
+                            <th>Valor</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaAgendamentos"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- RODAPÉ -->
+
+        <footer class="rodape-dashboard">
+            PetCare Manager © 2026 |
+            Sistema integrado de gestão para Pet Shops.
+        </footer>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/api.js"></script>
+    <script src="js/agendamentos.js"></script>
+
+    <script>
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+
 </body>
+
 </html>

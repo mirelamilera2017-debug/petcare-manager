@@ -1,80 +1,240 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Produtos | PetCare Manager</title>
+
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/modern.css">
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 </head>
-<body onload="carregarProdutos()">
 
-<div class="sidebar">
-    <div class="logo">🐾 PetCare</div>
+<body class="pagina-dashboard pagina-produtos" onload="carregarProdutos()">
 
-    <a href="dashboard.html">🏠 Dashboard</a>
-    <a href="tutores.html">👤 Tutores</a>
-    <a href="pets.html">🐶 Pets</a>
-    <a class="active" href="produtos.html">🦴 Produtos</a>
-    <a href="servicos.html">✂ Serviços</a>
-    <a href="agendamentos.html">📅 Agendamentos</a>
-    <a onclick="logout()">🚪 Sair</a>
-</div>
+    <!-- MENU LATERAL -->
 
-<main class="conteudo">
-    <div class="topo-dashboard">
-        <div>
-            <h1>Produtos</h1>
-            <p>Gerenciamento de produtos do PetShop</p>
-        </div>
-        <div class="badge-sistema">PetCare Manager</div>
-    </div>
+    <aside class="sidebar">
 
-    <section class="boas-vindas">
-        <input type="hidden" id="idProduto">
-
-        <div class="form-grid">
-            <div>
-                <label>Nome</label>
-                <input type="text" id="nome" placeholder="Nome do produto">
+        <div class="logo">
+            <div class="logo-icon">
+                <i data-lucide="paw-print"></i>
             </div>
 
-            <div>
-                <label>Descrição</label>
-                <input type="text" id="descricao" placeholder="Descrição">
-            </div>
-
-            <div>
-                <label>Preço</label>
-                <input type="number" id="preco" placeholder="Preço" step="0.01">
-            </div>
-
-            <div>
-                <label>Estoque</label>
-                <input type="number" id="estoque" placeholder="Quantidade">
+            <div class="logo-text">
+                PetCare
+                <small>MANAGER</small>
             </div>
         </div>
 
-        <button class="btn-salvar" onclick="salvarProduto()">Salvar Produto</button>
-    </section>
+        <div class="menu-label">GERENCIAMENTO</div>
 
-    <section class="boas-vindas">
-        <input type="text" id="pesquisa" placeholder="Pesquisar produto..." oninput="filtrarProdutos()">
+        <nav>
+            <a href="dashboard.html">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Nome</th>
-                    <th>Descrição</th>
-                    <th>Preço</th>
-                    <th>Estoque</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
-            <tbody id="listaProdutos"></tbody>
-        </table>
-    </section>
-</main>
+            <a href="tutores.html">
+                <i data-lucide="users"></i>
+                Tutores
+            </a>
 
-<script src="js/api.js"></script>
-<script src="js/produtos.js"></script>
+            <a href="pets.html">
+                <i data-lucide="paw-print"></i>
+                Pets
+            </a>
+
+            <a class="active" href="produtos.html">
+                <i data-lucide="package"></i>
+                Produtos
+            </a>
+
+            <a href="servicos.html">
+                <i data-lucide="scissors"></i>
+                Serviços
+            </a>
+
+            <a href="agendamentos.html">
+                <i data-lucide="calendar-days"></i>
+                Agendamentos
+            </a>
+
+            <a href="vacinas.html">
+                <i data-lucide="syringe"></i>
+                Vacinação
+            </a>
+
+            <a href="financeiro.html">
+                <i data-lucide="wallet"></i>
+                Financeiro
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="perfil">
+                <div class="avatar">AD</div>
+
+                <div>
+                    <strong>Administrador</strong>
+                    <span>PetCare Manager</span>
+                </div>
+            </div>
+
+            <a href="#" onclick="logout(); return false;">
+                <i data-lucide="log-out"></i>
+                Sair do sistema
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main class="conteudo">
+
+        <header class="topo-dashboard">
+
+            <div>
+                <h1>Produtos</h1>
+                <p>Gerencie os produtos e o estoque do seu estabelecimento.</p>
+            </div>
+
+            <div class="badge-sistema">
+                PetCare Manager
+            </div>
+
+        </header>
+
+        <!-- BANNER -->
+
+        <section class="banner-dashboard">
+
+            <small>GESTÃO DE ESTOQUE</small>
+
+            <h2>Gerenciamento de produtos</h2>
+
+            <p>
+                Cadastre produtos, atualize preços e acompanhe
+                as quantidades disponíveis em estoque.
+            </p>
+
+        </section>
+
+        <!-- CADASTRO -->
+
+        <h2 class="titulo-secao">
+            <i data-lucide="package-plus"></i>
+            Cadastro de produto
+        </h2>
+
+        <section class="boas-vindas">
+
+            <input type="hidden" id="idProduto">
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="nome">Nome do produto</label>
+
+                    <input type="text" id="nome"
+                           placeholder="Nome do produto">
+                </div>
+
+                <div>
+                    <label for="descricao">Descrição</label>
+
+                    <input type="text" id="descricao"
+                           placeholder="Descrição do produto">
+                </div>
+
+                <div>
+                    <label for="preco">Preço (R$)</label>
+
+                    <input type="number" id="preco"
+                           placeholder="0,00"
+                           step="0.01">
+                </div>
+
+                <div>
+                    <label for="estoque">Quantidade em estoque</label>
+
+                    <input type="number" id="estoque"
+                           placeholder="Quantidade disponível">
+                </div>
+
+            </div>
+
+            <button type="button" class="btn-salvar"
+                    onclick="salvarProduto()">
+                Salvar Produto
+            </button>
+
+        </section>
+
+        <!-- LISTAGEM -->
+
+        <h2 class="titulo-secao">
+            <i data-lucide="clipboard-list"></i>
+            Produtos cadastrados
+        </h2>
+
+        <section class="boas-vindas">
+
+            <input class="campo-pesquisa"
+                   type="text"
+                   id="pesquisa"
+                   placeholder="Pesquisar produto..."
+                   aria-label="Pesquisar produto"
+                   oninput="filtrarProdutos()">
+
+            <div style="overflow-x: auto;">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Descrição</th>
+                            <th>Preço</th>
+                            <th>Estoque</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaProdutos"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- RODAPÉ -->
+
+        <footer class="rodape-dashboard">
+            PetCare Manager © 2026 |
+            Sistema integrado de gestão para Pet Shops.
+        </footer>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/api.js"></script>
+    <script src="js/produtos.js"></script>
+
+    <script>
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+
 </body>
+
 </html>

@@ -1,86 +1,451 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Dashboard | PetCare Manager</title>
+
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/modern.css">
+
+    <!-- BIBLIOTECAS -->
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
-<body onload="carregarDashboard()">
 
-<div class="sidebar">
-    <div class="logo">🐾 PetCare</div>
+<body class="pagina-dashboard" onload="carregarDashboard()">
 
-    <div class="perfil">
-        <div class="avatar">AD</div>
-        <strong>Administrador</strong>
-        <span>PetCare Manager</span>
-    </div>
+    <!-- MENU LATERAL -->
 
-    <a class="active" href="dashboard.html">🏠 Dashboard</a>
-    <a href="tutores.html">👤 Tutores</a>
-    <a href="pets.html">🐶 Pets</a>
-    <a href="produtos.html">🦴 Produtos</a>
-    <a href="servicos.html">✂ Serviços</a>
-    <a href="agendamentos.html">📅 Agendamentos</a>
-    <a onclick="logout()">🚪 Sair</a>
-</div>
+    <aside class="sidebar">
 
-<main class="conteudo">
-    <section class="topo-dashboard">
-        <div>
-            <h1>Dashboard</h1>
-            <p id="usuario">Bem-vindo(a)</p>
-        </div>
-        <div class="badge-sistema">Sistema Online</div>
-    </section>
+        <div class="logo">
+            <div class="logo-icon">
+                <i data-lucide="paw-print"></i>
+            </div>
 
-    <section class="cards">
-        <div class="card">
-            <span>👤</span>
-            <h3>Tutores</h3>
-            <strong id="qtTutores">0</strong>
+            <div class="logo-text">
+                PetCare
+                <small>MANAGER</small>
+            </div>
         </div>
 
-        <div class="card">
-            <span>🐶</span>
-            <h3>Pets</h3>
-            <strong id="qtPets">0</strong>
+        <div class="menu-label">GERENCIAMENTO</div>
+
+        <nav>
+            <a class="active" href="dashboard.html">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a href="tutores.html">
+                <i data-lucide="users"></i>
+                Tutores
+            </a>
+
+            <a href="pets.html">
+                <i data-lucide="paw-print"></i>
+                Pets
+            </a>
+
+            <a href="produtos.html">
+                <i data-lucide="package"></i>
+                Produtos
+            </a>
+
+            <a href="servicos.html">
+                <i data-lucide="scissors"></i>
+                Serviços
+            </a>
+
+            <a href="agendamentos.html">
+                <i data-lucide="calendar-days"></i>
+                Agendamentos
+            </a>
+
+            <a href="vacinas.html">
+                <i data-lucide="syringe"></i>
+                Vacinação
+            </a>
+
+            <a href="financeiro.html">
+                <i data-lucide="wallet"></i>
+                Financeiro
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="perfil">
+                <div class="avatar" id="avatarUsuario">AD</div>
+
+                <div>
+                    <strong id="nomePerfil">Administrador</strong>
+                    <span>PetCare Manager</span>
+                </div>
+            </div>
+
+            <a href="#" onclick="logout(); return false;">
+                <i data-lucide="log-out"></i>
+                Sair do sistema
+            </a>
+
         </div>
 
-        <div class="card">
-            <span>🦴</span>
-            <h3>Produtos</h3>
-            <strong id="qtProdutos">0</strong>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main class="conteudo">
+
+        <!-- CABEÇALHO -->
+
+        <header class="topo-dashboard">
+
+            <div>
+                <h1>Visão geral</h1>
+                <p>Acompanhe os principais indicadores do seu negócio.</p>
+            </div>
+
+            <div class="badge-sistema" id="statusSistema">
+                Carregando...
+            </div>
+
+        </header>
+
+        <!-- BANNER -->
+
+        <section class="banner-dashboard">
+
+            <small>PAINEL ADMINISTRATIVO</small>
+
+            <h2 id="usuario">Bem-vindo(a)!</h2>
+
+            <p>
+                Gerencie seus clientes, pets, serviços, agendamentos
+                e resultados financeiros em um único lugar.
+            </p>
+
+        </section>
+
+        <!-- INDICADORES ADMINISTRATIVOS -->
+
+        <h2 class="titulo-secao">
+            <i data-lucide="layout-grid"></i>
+            Visão administrativa
+        </h2>
+
+        <section class="cards cards-administrativos">
+
+            <a class="card card-atalho" href="tutores.html">
+                <div class="card-icon icon-blue">
+                    <i data-lucide="users"></i>
+                </div>
+
+                <h3>Tutores</h3>
+                <strong id="qtTutores">—</strong>
+                <small>Clientes cadastrados</small>
+            </a>
+
+            <a class="card card-atalho" href="pets.html">
+                <div class="card-icon icon-purple">
+                    <i data-lucide="paw-print"></i>
+                </div>
+
+                <h3>Pets</h3>
+                <strong id="qtPets">—</strong>
+                <small>Animais cadastrados</small>
+            </a>
+
+            <a class="card card-atalho" href="produtos.html">
+                <div class="card-icon icon-orange">
+                    <i data-lucide="package"></i>
+                </div>
+
+                <h3>Produtos</h3>
+                <strong id="qtProdutos">—</strong>
+                <small>Produtos cadastrados</small>
+            </a>
+
+            <a class="card card-atalho" href="servicos.html">
+                <div class="card-icon icon-green">
+                    <i data-lucide="scissors"></i>
+                </div>
+
+                <h3>Serviços</h3>
+                <strong id="qtServicos">—</strong>
+                <small>Serviços cadastrados</small>
+            </a>
+
+            <a class="card card-atalho" href="agendamentos.html">
+                <div class="card-icon icon-cyan">
+                    <i data-lucide="calendar-days"></i>
+                </div>
+
+                <h3>Agendamentos</h3>
+                <strong id="qtAgendamentos">—</strong>
+                <small>Total de registros</small>
+            </a>
+
+            <a class="card card-atalho" href="vacinas.html">
+                <div class="card-icon icon-red">
+                    <i data-lucide="syringe"></i>
+                </div>
+
+                <h3>Vacinações</h3>
+                <strong id="qtVacinas">—</strong>
+                <small>Registros de aplicação</small>
+            </a>
+
+        </section>
+
+        <!-- INDICADORES FINANCEIROS -->
+
+        <h2 class="titulo-secao">
+            <i data-lucide="chart-no-axes-combined"></i>
+            Desempenho financeiro
+        </h2>
+
+        <section class="cards cards-financeiros">
+
+            <div class="card">
+                <div class="card-icon icon-green">
+                    <i data-lucide="trending-up"></i>
+                </div>
+
+                <h3>Total de receitas</h3>
+                <strong id="totalReceitas" style="color: #16a34a;">
+                    —
+                </strong>
+                <small>Entradas financeiras</small>
+            </div>
+
+            <div class="card">
+                <div class="card-icon icon-red">
+                    <i data-lucide="trending-down"></i>
+                </div>
+
+                <h3>Despesas gerais</h3>
+                <strong id="totalDespesas" style="color: #dc2626;">
+                    —
+                </strong>
+                <small>Despesas do estabelecimento</small>
+            </div>
+
+            <div class="card">
+                <div class="card-icon icon-orange">
+                    <i data-lucide="package"></i>
+                </div>
+
+                <h3>Custos diretos</h3>
+                <strong id="totalCustos" style="color: #ea580c;">
+                    —
+                </strong>
+                <small>Custos das operações</small>
+            </div>
+
+            <div class="card">
+                <div class="card-icon icon-blue">
+                    <i data-lucide="wallet"></i>
+                </div>
+
+                <h3>Resultado estimado</h3>
+                <strong id="resultadoEstimado">—</strong>
+                <small>Receitas menos custos e despesas</small>
+            </div>
+
+            <div class="card">
+                <div class="card-icon icon-purple">
+                    <i data-lucide="banknote"></i>
+                </div>
+
+                <h3>Saldo de movimentações</h3>
+                <strong id="saldoAtual">—</strong>
+                <small>Receitas menos despesas gerais</small>
+            </div>
+
+            <div class="card">
+                <div class="card-icon icon-cyan">
+                    <i data-lucide="chart-column"></i>
+                </div>
+
+                <h3>Resultado bruto</h3>
+                <strong id="resultadoBruto">—</strong>
+                <small>Receitas menos custos diretos</small>
+            </div>
+
+            <div class="card">
+                <div class="card-icon icon-blue">
+                    <i data-lucide="percent"></i>
+                </div>
+
+                <h3>Margem estimada</h3>
+                <strong id="margemFinanceira">—</strong>
+                <small>Percentual do resultado estimado</small>
+            </div>
+
+        </section>
+
+        <!-- GRÁFICO E VACINAÇÃO -->
+
+        <section class="dashboard-grid">
+
+            <!-- GRÁFICO FINANCEIRO -->
+
+            <div class="painel-dashboard">
+
+                <h2>Resumo financeiro</h2>
+
+                <p>
+                    Comparativo entre receitas, despesas gerais
+                    e custos diretos.
+                </p>
+
+                <div class="grafico-container">
+                    <canvas id="graficoFinanceiro"
+                            role="img"
+                            aria-label="Comparativo financeiro">
+                    </canvas>
+                </div>
+
+            </div>
+
+            <!-- CONTROLE DE VACINAÇÃO -->
+            <div class="painel-dashboard">
+                <h2>Controle de vacinação</h2>
+                <p>Acompanhamento das próximas doses registradas.</p>
+
+                <button type="button" class="vacina-indicador vacina-clicavel"
+                        onclick="abrirModalVacinas('proximas')">
+                    <span class="card-icon icon-blue"><i data-lucide="calendar-clock"></i></span>
+                    <span class="vacina-texto">Próximas doses<small>Visualizar animais</small></span>
+                    <strong id="qtProximasDoses" style="color: #2563eb;">—</strong>
+                    <i data-lucide="chevron-right" class="vacina-seta"></i>
+                </button>
+
+                <button type="button" class="vacina-indicador vacina-clicavel"
+                        onclick="abrirModalVacinas('hoje')">
+                    <span class="card-icon icon-orange"><i data-lucide="bell"></i></span>
+                    <span class="vacina-texto">Doses para hoje<small>Visualizar animais</small></span>
+                    <strong id="qtDosesHoje" style="color: #ea580c;">—</strong>
+                    <i data-lucide="chevron-right" class="vacina-seta"></i>
+                </button>
+
+                <button type="button" class="vacina-indicador vacina-clicavel"
+                        onclick="abrirModalVacinas('atrasadas')">
+                    <span class="card-icon icon-red"><i data-lucide="alert-circle"></i></span>
+                    <span class="vacina-texto">Previsões vencidas<small>Visualizar animais</small></span>
+                    <strong id="qtDosesAtrasadas" style="color: #dc2626;">—</strong>
+                    <i data-lucide="chevron-right" class="vacina-seta"></i>
+                </button>
+
+                <button type="button" class="vacina-indicador vacina-clicavel"
+                        onclick="abrirModalVacinas('semDose')">
+                    <span class="card-icon icon-gray"><i data-lucide="clipboard-list"></i></span>
+                    <span class="vacina-texto">Sem próxima dose<small>Visualizar animais</small></span>
+                    <strong id="qtSemProximaDose" style="color: #64748b;">—</strong>
+                    <i data-lucide="chevron-right" class="vacina-seta"></i>
+                </button>
+                <p class="nota-dashboard">Indicadores baseados nas datas previstas no histórico de vacinação, sem confirmação de aplicação posterior.</p>
+            </div>
+
+        </section>
+
+        <!-- ACESSO RÁPIDO -->
+
+        <h2 class="titulo-secao">
+            <i data-lucide="zap"></i>
+            Acesso rápido
+        </h2>
+
+        <section class="atalhos-dashboard">
+
+            <a href="tutores.html">
+                <i data-lucide="user-plus"></i>
+                Gerenciar tutores
+            </a>
+
+            <a href="pets.html">
+                <i data-lucide="paw-print"></i>
+                Gerenciar pets
+            </a>
+
+            <a href="produtos.html">
+                <i data-lucide="package-plus"></i>
+                Gerenciar produtos
+            </a>
+
+            <a href="servicos.html">
+                <i data-lucide="scissors"></i>
+                Gerenciar serviços
+            </a>
+
+            <a href="agendamentos.html">
+                <i data-lucide="calendar-plus"></i>
+                Gerenciar agendamentos
+            </a>
+
+            <a href="vacinas.html">
+                <i data-lucide="syringe"></i>
+                Registrar vacinação
+            </a>
+
+            <a href="financeiro.html">
+                <i data-lucide="wallet"></i>
+                Gerenciar financeiro
+            </a>
+
+        </section>
+
+        <!-- RODAPÉ -->
+
+        <footer class="rodape-dashboard">
+            PetCare Manager © 2026 |
+            Sistema integrado de gestão para Pet Shops.
+        </footer>
+
+    </main>
+
+    <!-- MODAL DE VACINAÇÃO -->
+    <dialog id="modalVacinas" class="modal-vacinas" aria-labelledby="tituloModalVacinas">
+        <div class="modal-cabecalho">
+            <div class="card-icon icon-blue"><i data-lucide="calendar-clock"></i></div>
+            <div class="modal-titulo">
+                <h2 id="tituloModalVacinas">Próximas doses</h2>
+                <p id="descricaoModalVacinas">Acompanhamento de vacinação</p>
+            </div>
+            <button type="button" class="modal-fechar" aria-label="Fechar janela" onclick="fecharModalVacinas()"><i data-lucide="x"></i></button>
         </div>
-
-        <div class="card">
-            <span>✂</span>
-            <h3>Serviços</h3>
-            <strong id="qtServicos">0</strong>
+        <div class="modal-resumo">
+            <span>Total de registros encontrados</span>
+            <strong id="totalModalVacinas">0</strong>
         </div>
-
-        <div class="card">
-            <span>📅</span>
-            <h3>Agendamentos</h3>
-            <strong id="qtAgendamentos">0</strong>
+        <div class="modal-tabela">
+            <table>
+                <thead><tr><th>Animal</th><th>Vacina</th><th>Última aplicação</th><th>Próxima dose</th><th>Prazo</th></tr></thead>
+                <tbody id="listaModalVacinas"></tbody>
+            </table>
         </div>
-    </section>
-
-    <section class="boas-vindas">
-        <h2>Bem-vinda ao PetCare Manager 🐾</h2>
-        <p>Sistema Full Stack desenvolvido para gerenciamento administrativo de PetShop.</p>
-
-        <div class="lista">
-            <p>✔ Login com JWT</p>
-            <p>✔ CRUD Completo</p>
-            <p>✔ Swagger</p>
-            <p>✔ API REST</p>
-            <p>✔ Dashboard Administrativo</p>
+        <p class="nota-dashboard">As datas apresentadas correspondem às previsões registradas no histórico de vacinação.</p>
+        <div class="modal-rodape">
+            <button type="button" class="btn-modal-secundario" onclick="fecharModalVacinas()">Fechar</button>
+            <a href="vacinas.html" class="btn-modal-primario"><i data-lucide="syringe"></i> Ver histórico de vacinação</a>
         </div>
-    </section>
-</main>
+    </dialog>
 
-<script src="js/api.js"></script>
-<script src="js/dashboard.js"></script>
+    <!-- JAVASCRIPT -->
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+
+    <script>
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+
 </body>
+
 </html>

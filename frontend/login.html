@@ -1,35 +1,306 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
-    <title>Login - PetCare Manager</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | PetCare Manager</title>
+
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/modern.css">
+    <link rel="stylesheet" href="css/login-modern.css">
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 </head>
-<body class="login-body">
 
-    <div class="login-card">
-        <div class="logo">🐾</div>
+<body class="login-body login-moderno">
 
-        <h1>PetCare Manager</h1>
-        <p class="subtitle">Sistema Fullstack para Gestão de Petshop</p>
+    <main class="login-container">
 
-        <label>Nome</label>
-        <input type="text" id="nome" placeholder="Use apenas para criar conta">
+        <!-- PAINEL INSTITUCIONAL -->
 
-        <label>E-mail</label>
-        <input type="email" id="email" placeholder="Digite seu e-mail">
+        <section class="login-apresentacao">
 
-        <label>Senha</label>
-        <input type="password" id="senha" placeholder="Digite sua senha">
+            <div class="login-marca">
 
-        <button class="btn-primary" onclick="loginUsuario()">Entrar</button>
-        <button class="btn-secondary" onclick="cadastrarUsuario()">Criar conta</button>
+                <div class="login-logo">
+                    <i data-lucide="paw-print"></i>
+                </div>
 
-        <p class="subtitle" style="margin-top: 20px;">
-            Node.js + JWT + CRUD + Swagger
-        </p>
-    </div>
+                <div>
+                    <strong>PetCare</strong>
+                    <small>MANAGER</small>
+                </div>
+
+            </div>
+
+            <div class="login-apresentacao-conteudo">
+
+                <span class="login-etiqueta">
+                    SISTEMA INTEGRADO DE GESTÃO
+                </span>
+
+                <h1>
+                    Cuidar de pets.<br>
+                    Simplificar a gestão.
+                </h1>
+
+                <p>
+                    Uma plataforma completa para organizar
+                    seu pet shop, gerenciar atendimentos
+                    e acompanhar seus resultados.
+                </p>
+
+                <div class="login-beneficios">
+
+                    <div>
+                        <i data-lucide="users"></i>
+                        Gestão de tutores e pets
+                    </div>
+
+                    <div>
+                        <i data-lucide="calendar-days"></i>
+                        Controle de agendamentos
+                    </div>
+
+                    <div>
+                        <i data-lucide="syringe"></i>
+                        Histórico de vacinação
+                    </div>
+
+                    <div>
+                        <i data-lucide="chart-no-axes-combined"></i>
+                        Gerenciamento financeiro
+                    </div>
+
+                </div>
+
+            </div>
+
+            <footer class="login-apresentacao-rodape">
+                PetCare Manager © 2026
+            </footer>
+
+        </section>
+
+        <!-- PAINEL DE ACESSO -->
+
+        <section class="login-acesso">
+
+            <div class="login-formulario">
+
+                <div class="login-icone-acesso">
+                    <i data-lucide="shield-check"></i>
+                </div>
+
+                <h2 id="tituloAcesso">
+                    Bem-vindo(a)!
+                </h2>
+
+                <p id="subtituloAcesso">
+                    Acesse sua conta para gerenciar seu pet shop.
+                </p>
+
+                <!-- ALTERNÂNCIA DE ACESSO -->
+
+                <div class="login-abas">
+
+                    <button type="button"
+                            id="abaLogin"
+                            class="aba-ativa"
+                            onclick="alternarAcesso(false)">
+                        Entrar
+                    </button>
+
+                    <button type="button"
+                            id="abaCadastro"
+                            onclick="alternarAcesso(true)">
+                        Criar conta
+                    </button>
+
+                </div>
+
+                <!-- NOME -->
+
+                <div class="login-campo"
+                     id="campoNome"
+                     hidden>
+
+                    <label for="nome">
+                        Nome completo
+                    </label>
+
+                    <div class="login-input">
+
+                        <i data-lucide="user"></i>
+
+                        <input type="text"
+                               id="nome"
+                               autocomplete="name"
+                               placeholder="Digite seu nome">
+
+                    </div>
+
+                </div>
+
+                <!-- E-MAIL -->
+
+                <div class="login-campo">
+
+                    <label for="email">
+                        E-mail
+                    </label>
+
+                    <div class="login-input">
+
+                        <i data-lucide="mail"></i>
+
+                        <input type="email"
+                               id="email"
+                               autocomplete="email"
+                               placeholder="Digite seu e-mail">
+
+                    </div>
+
+                </div>
+
+                <!-- SENHA -->
+
+                <div class="login-campo">
+
+                    <label for="senha">
+                        Senha
+                    </label>
+
+                    <div class="login-input">
+
+                        <i data-lucide="lock-keyhole"></i>
+
+                        <input type="password"
+                               id="senha"
+                               autocomplete="current-password"
+                               placeholder="Digite sua senha">
+
+                        <button type="button"
+                                class="btn-visualizar-senha"
+                                id="btnVisualizarSenha"
+                                aria-label="Mostrar senha"
+                                onclick="alternarSenha()">
+
+                            <i data-lucide="eye"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- BOTÃO DE ACESSO -->
+
+                <button type="button"
+                        class="login-btn-principal"
+                        id="btnAcesso"
+                        onclick="loginUsuario()">
+
+                    <span id="textoBotao">Entrar no sistema</span>
+
+                    <i data-lucide="arrow-right"></i>
+
+                </button>
+
+                <div class="login-seguranca">
+
+                    <i data-lucide="shield-check"></i>
+
+                    Ambiente de acesso autenticado
+
+                </div>
+
+                <footer class="login-rodape">
+                    PetCare Manager | Sistema de gestão
+                </footer>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
 
     <script src="js/login.js"></script>
+
+    <script>
+
+        // Alternar entre login e cadastro
+
+        function alternarAcesso(cadastro) {
+
+            document.getElementById("campoNome").hidden = !cadastro;
+
+            document.getElementById("abaLogin")
+                .classList.toggle("aba-ativa", !cadastro);
+
+            document.getElementById("abaCadastro")
+                .classList.toggle("aba-ativa", cadastro);
+
+            document.getElementById("tituloAcesso").textContent =
+                cadastro ? "Crie sua conta" : "Bem-vindo(a)!";
+
+            document.getElementById("subtituloAcesso").textContent =
+                cadastro
+                    ? "Preencha seus dados para começar."
+                    : "Acesse sua conta para gerenciar seu pet shop.";
+
+            document.getElementById("textoBotao").textContent =
+                cadastro ? "Criar minha conta" : "Entrar no sistema";
+
+            document.getElementById("btnAcesso").onclick =
+                cadastro ? cadastrarUsuario : loginUsuario;
+
+            document.getElementById("senha").autocomplete =
+                cadastro ? "new-password" : "current-password";
+
+        }
+
+        // Mostrar ou ocultar senha
+
+        function alternarSenha() {
+
+            const senha = document.getElementById("senha");
+
+            const botao = document.getElementById(
+                "btnVisualizarSenha"
+            );
+
+            const mostrar = senha.type === "password";
+
+            senha.type = mostrar ? "text" : "password";
+
+            botao.innerHTML = mostrar
+                ? '<i data-lucide="eye-off"></i>'
+                : '<i data-lucide="eye"></i>';
+
+            botao.setAttribute(
+                "aria-label",
+                mostrar ? "Ocultar senha" : "Mostrar senha"
+            );
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+        }
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+    </script>
+
 </body>
+
 </html>

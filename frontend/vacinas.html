@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vacinação | PetCare Manager</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/modern.css">
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+
+<body class="pagina-dashboard pagina-vacinas" onload="carregarVacinas()">
+
+    <!-- MENU LATERAL -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i data-lucide="paw-print"></i>
+            </div>
+
+            <div class="logo-text">
+                PetCare
+                <small>MANAGER</small>
+            </div>
+        </div>
+
+        <div class="menu-label">GERENCIAMENTO</div>
+
+        <nav>
+            <a href="dashboard.html">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a href="tutores.html">
+                <i data-lucide="users"></i>
+                Tutores
+            </a>
+
+            <a href="pets.html">
+                <i data-lucide="paw-print"></i>
+                Pets
+            </a>
+
+            <a href="produtos.html">
+                <i data-lucide="package"></i>
+                Produtos
+            </a>
+
+            <a href="servicos.html">
+                <i data-lucide="scissors"></i>
+                Serviços
+            </a>
+
+            <a href="agendamentos.html">
+                <i data-lucide="calendar-days"></i>
+                Agendamentos
+            </a>
+
+            <a class="active" href="vacinas.html">
+                <i data-lucide="syringe"></i>
+                Vacinação
+            </a>
+
+            <a href="financeiro.html">
+                <i data-lucide="wallet"></i>
+                Financeiro
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="perfil">
+                <div class="avatar">AD</div>
+
+                <div>
+                    <strong>Administrador</strong>
+                    <span>PetCare Manager</span>
+                </div>
+            </div>
+
+            <a href="#" onclick="logout(); return false;">
+                <i data-lucide="log-out"></i>
+                Sair do sistema
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main class="conteudo">
+
+        <header class="topo-dashboard">
+
+            <div>
+                <h1>Vacinação</h1>
+                <p>Gerencie o controle de vacinação dos animais.</p>
+            </div>
+
+            <div class="badge-sistema">
+                PetCare Manager
+            </div>
+
+        </header>
+
+        <!-- BANNER -->
+
+        <section class="banner-dashboard">
+
+            <small>GESTÃO DE SAÚDE ANIMAL</small>
+
+            <h2>Gerenciamento de vacinação</h2>
+
+            <p>
+                Registre as vacinas aplicadas, acompanhe as próximas
+                doses e mantenha atualizado o histórico de vacinação dos pets.
+            </p>
+
+        </section>
+
+        <!-- CADASTRO -->
+
+        <h2 class="titulo-secao">
+            <i data-lucide="syringe"></i>
+            Registro de vacinação
+        </h2>
+
+        <section class="boas-vindas">
+
+            <input type="hidden" id="idVacina">
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="petId">Pet</label>
+
+                    <select id="petId">
+                        <option value="">Selecione o pet</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="nome">Nome da vacina</label>
+
+                    <input type="text"
+                           id="nome"
+                           maxlength="100"
+                           placeholder="Ex.: Antirrábica">
+                </div>
+
+                <div>
+                    <label for="dataAplicacao">
+                        Data de aplicação
+                    </label>
+
+                    <input type="date" id="dataAplicacao">
+                </div>
+
+                <!-- TIPO DE APLICAÇÃO -->
+
+                <div>
+                    <label for="tipoAplicacao">
+                        Tipo de aplicação
+                    </label>
+
+                    <select id="tipoAplicacao" required>
+                        <option value="">Selecione o tipo</option>
+                        <option value="dose_unica">Dose única</option>
+                        <option value="reforco">Reforço</option>
+                        <option value="sem_previsao">Sem previsão</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="proximaDose">
+                        Próxima dose
+                    </label>
+
+                    <input type="date" id="proximaDose">
+                </div>
+
+                <div>
+                    <label for="observacoes">Observações</label>
+
+                    <input type="text"
+                           id="observacoes"
+                           maxlength="1000"
+                           placeholder="Informações adicionais">
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="btn-salvar"
+                    id="btnSalvar"
+                    onclick="salvarVacina()">
+                Salvar Vacina
+            </button>
+
+            <button type="button"
+                    class="btn-editar"
+                    onclick="limparFormulario()">
+                Limpar
+            </button>
+
+        </section>
+
+        <!-- HISTÓRICO -->
+
+        <h2 class="titulo-secao">
+            <i data-lucide="clipboard-list"></i>
+            Histórico de vacinação
+        </h2>
+
+        <section class="boas-vindas">
+
+            <input class="campo-pesquisa"
+                   type="text"
+                   id="pesquisa"
+                   placeholder="Pesquisar pet ou vacina..."
+                   aria-label="Pesquisar pet ou vacina"
+                   oninput="filtrarVacinas()">
+
+            <div style="overflow-x: auto;">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Pet</th>
+                            <th>Vacina</th>
+                            <th>Aplicação</th>
+                            <th>Tipo de aplicação</th>
+                            <th>Próxima dose</th>
+                            <th>Observações</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaVacinas"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- RODAPÉ -->
+
+        <footer class="rodape-dashboard">
+            PetCare Manager © 2026 |
+            Sistema integrado de gestão para Pet Shops.
+        </footer>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/api.js"></script>
+    <script src="js/vacinas.js"></script>
+
+    <script>
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+
+</body>
+
+</html>
